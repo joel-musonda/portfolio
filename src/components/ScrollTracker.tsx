@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { capture } from '@/lib/posthog-client'
 
 interface Section {
   id: string
@@ -39,6 +40,7 @@ export function ScrollTracker({ targetId }: { targetId: string }) {
   const [progress, setProgress] = useState(0)
   const [sections, setSections] = useState<Section[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
+  const readTracked = useRef(false)
 
   useEffect(() => {
     const container = document.getElementById(targetId)
@@ -63,6 +65,14 @@ export function ScrollTracker({ targetId }: { targetId: string }) {
       const scrollable = rect.height - window.innerHeight
       const read = scrollable > 0 ? -rect.top / scrollable : 1
       setProgress(Math.min(1, Math.max(0, read)))
+
+      if (read >= 1 && !readTracked.current) {
+        readTracked.current = true
+        capture('article_read_completed', {
+          target_id: targetId,
+          title: document.title,
+        })
+      }
 
       const marker = window.scrollY + window.innerHeight * 0.3
       let current: string | null = null

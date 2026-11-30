@@ -114,6 +114,24 @@ Write your markdown or code blocks here...
 
 ---
 
+## 📊 Analytics, session replay & error tracking (PostHog)
+
+This project uses [PostHog](https://posthog.com) for product analytics, session replay, and error tracking.
+
+1. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_POSTHOG_KEY` to your project API key (starts with `phc_`). Use `NEXT_PUBLIC_POSTHOG_HOST=https://eu.i.posthog.com` if your PostHog project is in the EU.
+2. Run `npm run dev` and browse the site. Pageviews, clicks, and custom events show up in PostHog under **Activity**.
+
+What is wired up:
+
+* **Pageviews** on first load and on client-side navigation (`capture_pageview: 'history_change'`).
+* **Custom events**: `article_read_completed` fires when a blog post is scrolled to the end.
+* **Session replay**: sessions are recorded with inputs masked for privacy. Watch them in PostHog under **Session replay**.
+* **Error tracking**: unhandled browser errors and promise rejections are captured by `posthog-js`; server render/route errors are forwarded through Next.js `onRequestError`.
+
+Configuration lives in `src/instrumentation-client.ts` (browser) and `src/instrumentation.ts` + `src/lib/posthog-server.ts` (server).
+
+---
+
 ## 📄 License
 
 Feel free to explore the repository structure and code, but please do not directly plagiarize personal content or brand assets.

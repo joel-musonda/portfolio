@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google'
 import Link from 'next/link'
 import './globals.css'
 import { Analytics } from "@vercel/analytics/next"
+import { PostHogProvider } from '@/components/PostHogProvider'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -58,7 +59,7 @@ export default function RootLayout({
 
         {/* Main Page Content */}
         <main className="flex-1 max-w-2xl mx-auto px-4 w-full py-8 sm:py-12">
-          {children}
+          <PostHogProvider>{children}</PostHogProvider>
         </main>
 
         {/* Minimal Footer */}
