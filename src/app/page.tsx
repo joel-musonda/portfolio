@@ -125,7 +125,7 @@ export default function Home() {
             View all writing →
           </Link>
         </div>
-        <div className="divide-y divide-neutral-900 border-t border-neutral-900">
+        <div className="divide-y divide-neutral-900 border-t border-b border-neutral-900">
           {sortedPosts.slice(0, 2).map((post) => (
             <Link
               key={post.slug}
