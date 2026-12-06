@@ -1,5 +1,25 @@
+import type { Metadata } from 'next'
 import { ExternalLink} from 'lucide-react'
 import Image from 'next/image'
+import { JsonLd } from '@/components/JsonLd'
+import { buildMetadata, siteConfig } from '@/lib/site'
+
+export const metadata: Metadata = buildMetadata({
+  title: 'Projects — Machine Learning, AI, and Software',
+  description:
+    'Machine learning and software projects by Joel Musonda, including a CNN pneumonia classifier, a RAG chatbot, bacterial flagellar motor detection, and web applications.',
+  path: '/projects',
+  keywords: [
+    'machine learning projects',
+    'AI projects',
+    'convolutional neural network',
+    'computer vision',
+    'RAG chatbot',
+    'Python',
+    'Next.js',
+    'Joel Musonda',
+  ],
+})
 
 // Case-insensitive tech map helper for emojis
 const techMap: Record<string, string> = {
@@ -85,8 +105,31 @@ const projects = [
 ]
 
 export default function ProjectsPage() {
+  const projectsSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Projects by Joel Musonda',
+    description:
+      'Machine learning, AI, and software projects by Joel Musonda.',
+    itemListElement: projects.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'SoftwareSourceCode',
+        name: project.title.trim(),
+        description: project.description,
+        url: project.link,
+        codeRepository: project.github !== '#' ? project.github : undefined,
+        keywords: project.tags.join(', '),
+        dateCreated: project.year,
+        author: { '@id': `${siteConfig.url}/#person` },
+      },
+    })),
+  }
+
   return (
     <div className="space-y-8">
+      <JsonLd data={projectsSchema} />
       <header className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight text-neutral-100">Projects</h1>
         <p className="text-neutral-400 text-sm">

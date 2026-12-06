@@ -10,13 +10,14 @@ const posts = defineCollection({
       slug: s.path(),
       date: s.isodate(),
       summary: s.string().max(300),
+      tags: s.array(s.string()).default([]),
       published: s.boolean().default(true),
       metadata: s.metadata(),
       code: s.mdx(),
     })
     .transform((data) => ({
       ...data,
-      slugAsParams: data.slug.split('/').pop(),
+      slugAsParams: data.slug.split('/').pop() ?? data.slug,
     })),
 })
 

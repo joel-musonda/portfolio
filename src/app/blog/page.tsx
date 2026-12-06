@@ -1,5 +1,24 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { posts } from '@velite'
+import { JsonLd } from '@/components/JsonLd'
+import { absoluteUrl, buildMetadata, siteConfig } from '@/lib/site'
+
+export const metadata: Metadata = buildMetadata({
+  title: 'Blog — Machine Learning, AI, and Software Engineering',
+  description:
+    'Essays and notes on machine learning, deep learning, neural networks, AI research, software engineering, and building products.',
+  path: '/blog',
+  keywords: [
+    'machine learning blog',
+    'AI blog',
+    'deep learning',
+    'neural networks',
+    'computer vision',
+    'software engineering',
+    'artificial intelligence',
+  ],
+})
 
 function formatDate(dateString: string) {
   const date = new Date(dateString)
@@ -16,8 +35,30 @@ export default function BlogPageIndex() {
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   )
 
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${absoluteUrl('/blog')}#blog`,
+    name: `${siteConfig.name} — Blog`,
+    description:
+      'Essays and notes on machine learning, deep learning, neural networks, AI research, software engineering, and building products.',
+    url: absoluteUrl('/blog'),
+    inLanguage: 'en',
+    author: { '@id': `${siteConfig.url}/#person` },
+    publisher: { '@id': `${siteConfig.url}/#person` },
+    blogPost: sortedPosts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.summary,
+      datePublished: post.date,
+      url: absoluteUrl(`/blog/${post.slugAsParams}`),
+      keywords: post.tags.join(', '),
+    })),
+  }
+
   return (
     <div className="space-y-8">
+      <JsonLd data={blogSchema} />
       <header className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight text-white">Blog</h1>
         <p className="text-slate-400 text-sm">

@@ -1,3 +1,23 @@
+import type { Metadata } from 'next'
+import { JsonLd } from '@/components/JsonLd'
+import { buildMetadata } from '@/lib/site'
+
+export const metadata: Metadata = buildMetadata({
+  title: 'Questions — AI, Machine Learning, and Science',
+  description:
+    'Open questions I am exploring about artificial intelligence, machine learning, quantum computing, bioengineering, health prediction, and economic progress.',
+  path: '/questions',
+  keywords: [
+    'AI questions',
+    'machine learning questions',
+    'quantum computing',
+    'bioengineering',
+    'CRISPR',
+    'neural networks',
+    'economic growth',
+  ],
+})
+
 const faqs = [
   {
     question: 'Why is teleportation hard?',
@@ -31,8 +51,22 @@ const faqs = [
 ]
 
 export default function QuestionsPage() {
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  }
+
   return (
     <div className="space-y-8">
+      <JsonLd data={faqSchema} />
       <header className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight text-neutral-100">Questions</h1>
         <p className="text-neutral-400 text-sm">
