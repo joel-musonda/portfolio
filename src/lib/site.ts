@@ -4,22 +4,23 @@ export const siteConfig = {
   name: 'Joel Musonda',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://joelmusonda.vercel.app',
   locale: 'en_US',
-  title: 'Joel Musonda — Machine Learning Developer & AI Researcher',
+  title: 'Joel Musonda — Machine Learning Developer & Software Developer',
   description:
-    'Joel Musonda is a machine learning developer, AI researcher, and software engineer in Lusaka, Zambia. He writes about deep learning, neural networks, computer vision, and building products.',
+    'Joel Musonda is a machine learning developer and software developer in Lusaka, Zambia, and an aspiring AI researcher. He writes about deep learning, neural networks, computer vision, and building products.',
   author: {
     name: 'Joel Musonda',
     github: 'https://github.com/joel-musonda',
+    email: 'joel1musonda2@gmail.com',
   },
   keywords: [
     'Joel Musonda',
     'machine learning developer',
-    'AI researcher',
+    'software developer',
+    'aspiring AI researcher',
     'deep learning',
     'neural networks',
     'computer vision',
     'artificial intelligence',
-    'software developer',
     'Python',
     'Lusaka',
     'Zambia',
@@ -60,7 +61,7 @@ export function buildMetadata({
     url: absoluteUrl('/opengraph-image'),
     width: 1200,
     height: 630,
-    alt: `${siteConfig.name} — Machine Learning Developer & AI Researcher`,
+    alt: `${siteConfig.name} — Machine Learning Developer & Software Developer`,
   }
 
   const openGraph: Metadata['openGraph'] =
@@ -114,8 +115,9 @@ export const personSchema = {
   '@id': `${siteConfig.url}/#person`,
   name: siteConfig.name,
   url: siteConfig.url,
-  jobTitle: 'Machine Learning Developer & AI Researcher',
+  jobTitle: 'Machine Learning Developer & Software Developer',
   description: siteConfig.description,
+  email: siteConfig.author.email,
   sameAs: [siteConfig.author.github],
   knowsAbout: [
     'Machine Learning',

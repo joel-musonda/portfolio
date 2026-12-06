@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { siteConfig } from '@/lib/site'
 
-export const alt = 'Joel Musonda — Machine Learning Developer & AI Researcher'
+export const alt = 'Joel Musonda — Machine Learning Developer & Software Developer'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -34,10 +34,10 @@ export default function OpengraphImage() {
           Joel Musonda
         </div>
         <div style={{ fontSize: 40, color: '#d1d5db', marginTop: 16 }}>
-          Machine Learning Developer & AI Researcher
+          Machine Learning Developer & Software Developer
         </div>
         <div style={{ fontSize: 26, color: '#9ca3af', marginTop: 36 }}>
-          Deep learning · Neural networks · Computer vision · Software
+          Aspiring AI Researcher · Deep learning · Computer vision
         </div>
       </div>
     ),

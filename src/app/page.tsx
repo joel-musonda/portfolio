@@ -49,10 +49,10 @@ export default function Home() {
           Hi, I&apos;m Joel
         </h1>
         <p className="text-sm font-mono text-neutral-500">
-          Machine Learning Developer · AI Researcher · Writer
+          Software Developer · Machine Learning Developer · Aspiring AI Researcher
         </p>
         <p className="text-neutral-400 leading-relaxed text-base">
-        A machine learning developer, writer and aspiring AI researcher. I&apos;m fascinated by neural networks, human-computer interaction and deep learning.
+          I&apos;m fascinated by neural networks, human-computer interaction and deep learning.
           AI is going to change the way we work, learn, and create. Can we build it to continuously perceive the world, learn from it, and make decisions based on that knowledge?
           Can we proliferate it to every human being on the planet so we all have access to the same knowledge and information?
         </p>
@@ -78,7 +78,15 @@ export default function Home() {
             When I&apos;m not writing code or building stuff, you can find me playing Go, padel or swimming. I also enjoy walking in parks, hiking as well as camping with friends and family. 
           </p>
           <p className="text-neutral-300 font-medium">
-            I actively respond to emails and am always open to connecting with like-minded individuals. Say hello!
+            I actively respond to emails and am always open to connecting with
+            like-minded individuals. Say hello at{" "}
+            <a
+              href="mailto:joel1musonda2@gmail.com"
+              className="text-neutral-200 underline underline-offset-4 hover:text-white transition-colors"
+            >
+              joel1musonda2@gmail.com
+            </a>
+            .
           </p>
         </div>
       </section>

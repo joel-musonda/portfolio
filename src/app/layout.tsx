@@ -47,7 +47,7 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Joel Musonda — Machine Learning Developer & AI Researcher',
+        alt: 'Joel Musonda — Machine Learning Developer & Software Developer',
       },
     ],
   },
