@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts } from "@velite";
 import { MdxContent } from "@/components/MdxContent";
 import { ScrollTracker } from "@/components/ScrollTracker";
 import { JsonLd } from "@/components/JsonLd";
-import {
-  blogPostingSchema,
-  breadcrumbSchema,
-  buildMetadata,
-  siteConfig,
-} from "@/lib/site";
+import { blogPostingSchema, buildMetadata, siteConfig } from "@/lib/site";
 
 interface PostPageProps {
   params: Promise<{
@@ -73,40 +67,6 @@ export default async function BlogPostPage({ params }: PostPageProps) {
           wordCount: post.metadata.wordCount,
         })}
       />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Blog", path: "/blog" },
-          { name: post.title, path: `/blog/${post.slugAsParams}` },
-        ])}
-      />
-
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-neutral-500">
-          <li>
-            <Link href="/" className="hover:text-neutral-200 transition-colors">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link
-              href="/blog"
-              className="hover:text-neutral-200 transition-colors"
-            >
-              Blog
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li
-            aria-current="page"
-            className="truncate max-w-[16rem] text-neutral-400"
-          >
-            {post.title}
-          </li>
-        </ol>
-      </nav>
-
       <header className="mb-10 border-b border-neutral-800 pb-8">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-100 leading-snug">
           {post.title}
