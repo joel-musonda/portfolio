@@ -17,7 +17,7 @@ const featuredProjects = [
   {
     title: 'Isotope',
     description: 'An autonomous software maintenance platform that monitors applications, detects failures, investigates their underlying causes, prepares code corrections, tests those corrections, and provides evidence for developers to review.',
-    tags: ['React', 'TypeScript', 'Vite', 'CSS'],
+    tags: ['Python', 'TypeScript', 'Telemetry', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'LLM'],
     link: 'https://isotopeide.vercel.app/',
     github: 'https://github.com/joel-musonda/isotope',
     year: '2026',
