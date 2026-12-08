@@ -25,7 +25,7 @@ export const metadata: Metadata = buildMetadata({
 const faqs = [
   {
     question: "How can we enable LLMs to build good quality software?",
-    answer: "LLMs are good at generating plausible code, but good software requires more than plausible code. I think the path is to give models strong context about the codebase, tools to inspect and run it, fast feedback from tests and type checkers, and a loop where they can propose, verify, and revise changes. Evaluation matters too: benchmarks should measure whether changes pass tests, preserve behavior, and remain maintainable, not just whether the code looks right. Human review is still essential for architecture, product judgment, and accountability. The goal is not to remove engineers but to give them a harness that makes model-generated changes inspectable and trustworthy."
+    answer: "LLMs are good at generating plausible code, but good software requires more than plausible code. I think the path is to give models strong context about the codebase, tools to inspect and run it, fast feedback from tests and type checkers, and a loop where they can propose, verify, and revise changes. Evaluation matters too: benchmarks should measure whether changes pass tests, preserve behavior, and remain maintainable, not just whether the code looks right. Human review is still essential for architecture, product judgment, and accountability. The goal is not to remove engineers but to give them a harness that makes model-generated changes inspectable and trustworthy. This is one of the questions I'm thinking about through my work on Isotope."
   },
   {
     question: 'Why is teleportation hard?',
