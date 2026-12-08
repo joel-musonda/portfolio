@@ -3,13 +3,17 @@ import { JsonLd } from '@/components/JsonLd'
 import { buildMetadata } from '@/lib/site'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Questions — AI, Machine Learning, and Science',
+  title: 'Questions — AI, Machine Learning, Software, and Science',
   description:
-    'Open questions I am exploring about artificial intelligence, machine learning, quantum computing, bioengineering, health prediction, and economic progress.',
+    'Open questions I am exploring about artificial intelligence, machine learning, LLM-built software, quantum computing, bioengineering, health prediction, and economic progress.',
   path: '/questions',
   keywords: [
     'AI questions',
     'machine learning questions',
+    'LLM software engineering',
+    'AI code generation',
+    'AI agents',
+    'software quality',
     'quantum computing',
     'bioengineering',
     'CRISPR',
@@ -35,6 +39,10 @@ const faqs = [
   {
     question: "Can we build neural networks with smaller amounts of labeled data?",
     answer: "One approach is to use transfer learning, where a pre-trained model is fine-tuned on a smaller dataset. Another approach is to use semi-supervised learning, where the model is trained on a combination of labeled and unlabeled data. Additionally, techniques like data augmentation and synthetic data generation can help increase the effective size of the training dataset. curious to explore other methods"
+  },
+  {
+    question: "How can we enable LLMs to build good quality software?",
+    answer: "LLMs are good at generating plausible code, but good software requires more than plausible code. I think the path is to give models strong context about the codebase, tools to inspect and run it, fast feedback from tests and type checkers, and a loop where they can propose, verify, and revise changes. Evaluation matters too: benchmarks should measure whether changes pass tests, preserve behavior, and remain maintainable, not just whether the code looks right. Human review is still essential for architecture, product judgment, and accountability. The goal is not to remove engineers but to give them a harness that makes model-generated changes inspectable and trustworthy."
   },
   {
     question: "Why is Quntum computing so hard?",
