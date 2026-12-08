@@ -24,6 +24,10 @@ export const metadata: Metadata = buildMetadata({
 
 const faqs = [
   {
+    question: "How can we enable LLMs to build good quality software?",
+    answer: "LLMs are good at generating plausible code, but good software requires more than plausible code. I think the path is to give models strong context about the codebase, tools to inspect and run it, fast feedback from tests and type checkers, and a loop where they can propose, verify, and revise changes. Evaluation matters too: benchmarks should measure whether changes pass tests, preserve behavior, and remain maintainable, not just whether the code looks right. Human review is still essential for architecture, product judgment, and accountability. The goal is not to remove engineers but to give them a harness that makes model-generated changes inspectable and trustworthy."
+  },
+  {
     question: 'Why is teleportation hard?',
     answer: 'Teleportation is hard because it requires the ability to transmit the complete quantum state of a particle or object from one location to another without physically moving it. This involves overcoming several challenges, including the need for entanglement, precise measurement, and the no-cloning theorem, which states that it is impossible to create an identical copy of an arbitrary unknown quantum state. Teleportation of macroscopic objects would require an enormous amount of information to be transmitted, making it currently impractical with our existing technology.'
   },
@@ -39,10 +43,6 @@ const faqs = [
   {
     question: "Can we build neural networks with smaller amounts of labeled data?",
     answer: "One approach is to use transfer learning, where a pre-trained model is fine-tuned on a smaller dataset. Another approach is to use semi-supervised learning, where the model is trained on a combination of labeled and unlabeled data. Additionally, techniques like data augmentation and synthetic data generation can help increase the effective size of the training dataset. curious to explore other methods"
-  },
-  {
-    question: "How can we enable LLMs to build good quality software?",
-    answer: "LLMs are good at generating plausible code, but good software requires more than plausible code. I think the path is to give models strong context about the codebase, tools to inspect and run it, fast feedback from tests and type checkers, and a loop where they can propose, verify, and revise changes. Evaluation matters too: benchmarks should measure whether changes pass tests, preserve behavior, and remain maintainable, not just whether the code looks right. Human review is still essential for architecture, product judgment, and accountability. The goal is not to remove engineers but to give them a harness that makes model-generated changes inspectable and trustworthy."
   },
   {
     question: "Why is Quntum computing so hard?",
