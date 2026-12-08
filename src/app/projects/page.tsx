@@ -7,11 +7,14 @@ import { buildMetadata, siteConfig } from '@/lib/site'
 export const metadata: Metadata = buildMetadata({
   title: 'Projects — Machine Learning, AI, and Software',
   description:
-    'Machine learning and software projects by Joel Musonda, including a CNN pneumonia classifier, a RAG chatbot, bacterial flagellar motor detection, and web applications.',
+    'Machine learning and software projects by Joel Musonda, including Isotope (an autonomous software maintenance platform), a CNN pneumonia classifier, a RAG chatbot, bacterial flagellar motor detection, and web applications.',
   path: '/projects',
   keywords: [
     'machine learning projects',
     'AI projects',
+    'autonomous software maintenance',
+    'AI agents',
+    'software engineering',
     'convolutional neural network',
     'computer vision',
     'RAG chatbot',
@@ -35,9 +38,20 @@ const techMap: Record<string, string> = {
   'numpy': 'NumPy',
   'pandas': 'Pandas',
   'google colab': 'Google Colab',
+  'vite': 'Vite',
+  'css': 'CSS',
 }
 
 const projects = [
+  {
+    title: 'Isotope',
+    description: 'An autonomous software maintenance platform that monitors applications, detects failures, investigates their underlying causes, prepares code corrections, tests those corrections, and provides evidence for developers to review. The long-term vision is to move beyond tools that only report problems toward systems that can investigate and help resolve them.',
+    tags: ['react', 'typescript', 'vite', 'css'],
+    link: 'https://isotopeide.vercel.app/',
+    github: 'https://github.com/joel-musonda/isotope',
+    year: '2026',
+    image: '/static/projects/isotope.png',
+  },
   {
     title: 'Pneumonia Classifier (CNN)',
     description: 'Pneumonia classification using a Convolutional Neural Network built and trained from scratch using Numpy and Pandas.',

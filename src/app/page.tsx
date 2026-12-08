@@ -15,6 +15,14 @@ export const metadata: Metadata = buildMetadata({
 // Featured projects list highlighting your latest work
 const featuredProjects = [
   {
+    title: 'Isotope',
+    description: 'An autonomous software maintenance platform that monitors applications, detects failures, investigates their underlying causes, prepares code corrections, tests those corrections, and provides evidence for developers to review.',
+    tags: ['React', 'TypeScript', 'Vite', 'CSS'],
+    link: 'https://isotopeide.vercel.app/',
+    github: 'https://github.com/joel-musonda/isotope',
+    year: '2026',
+  },
+  {
     title: 'Pneumonia Classifier (CNN)',
     description: 'How many labeled chest X-rays does a convolutional neural network need to detect pneumonia, and how much of the performance lost to scarce labels can data augmentation and self-supervised pretraining recover?.',
     tags: [' Python', ' NumPy', ' Pandas', ' Google Colab'],
