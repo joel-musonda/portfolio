@@ -57,7 +57,7 @@ export default function Home() {
           Can we proliferate it to every human being on the planet so we all have access to the same knowledge and information?
         </p>
         <p className="text-neutral-400 leading-relaxed text-base">
-          I want to dedicate my undergrad to solving the former; in doing so, more talent, effort, and resources can be devoted to the latter.
+          I&apos;m working on solving the former; in doing so, more talent, effort, and resources can be devoted to the latter.
         </p>
       </section>
 
@@ -72,7 +72,7 @@ export default function Home() {
             I enjoy reading books (I occasionally write book reviews here). I&apos;m deeply interested in human ingenuity, learning, and working with like-minded individuals to build products that solve real-world problems. I love to learn and share knowledge, which is why I write about my experiences and learnings on this blog.
           </p>
           <p>
-            Currently, I&apos;m the founder and lead organizer of <a href="https://tedxcruciblelusaka.netlify.app" target="_blank" rel="noreferrer" className="text-neutral-200 underline underline-offset-4 hover:text-white transition-colors">TEDx Crucible Lusaka</a>; previously I co-founded an electronics maker lab, where we repurposed discarded e-waste to build robotics projects.
+            Previously, I was the lead organiser of <a href="https://tedxcruciblelusaka.netlify.app" target="_blank" rel="noreferrer" className="text-neutral-200 underline underline-offset-4 hover:text-white transition-colors">TEDx Crucible Lusaka</a>.
           </p>
           <p>
             When I&apos;m not writing code or building stuff, you can find me playing Go, padel or swimming. I also enjoy walking in parks, hiking as well as camping with friends and family. 
